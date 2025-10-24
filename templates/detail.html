@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ inc.titulo }}</h2>
+  <p><strong>Estado:</strong> {{ inc.estado }}</p>
+  <p>{{ inc.descripcion or 'Sin descripción' }}</p>
+  <p class="text-muted">Creada: {{ inc.creado_en.strftime('%Y-%m-%d %H:%M') }}</p>
+
+  <a class="btn btn-outline-primary" href="{{ url_for('editar_incidencia', inc_id=inc.id) }}">Editar</a>
+
+  <form method="post" action="{{ url_for('eliminar_incidencia', inc_id=inc.id) }}" style="display:inline-block" onsubmit="return confirm('Eliminar esta incidencia?');">
+    <button class="btn btn-outline-danger" type="submit">Eliminar</button>
+  </form>
+
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Volver</a>
+{% endblock %}

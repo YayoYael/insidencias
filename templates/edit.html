@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Editar incidencia</h2>
+  <form method="post" action="{{ url_for('editar_incidencia', inc_id=inc.id) }}">
+    <div class="mb-3">
+      <label class="form-label">Título</label>
+      <input name="titulo" class="form-control" value="{{ inc.titulo }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Descripción</label>
+      <textarea name="descripcion" class="form-control" rows="4">{{ inc.descripcion }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Estado</label>
+      <select name="estado" class="form-select">
+        <option value="Abierta" {% if inc.estado=='Abierta' %}selected{% endif %}>Abierta</option>
+        <option value="En progreso" {% if inc.estado=='En progreso' %}selected{% endif %}>En progreso</option>
+        <option value="Cerrada" {% if inc.estado=='Cerrada' %}selected{% endif %}>Cerrada</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a class="btn btn-secondary" href="{{ url_for('ver_incidencia', inc_id=inc.id) }}">Cancelar</a>
+  </form>
+{% endblock %}
